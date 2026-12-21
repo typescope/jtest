@@ -9,4 +9,4 @@
 
 ## Compatibility
 
-<!-- Describe changes to the public API, behavior, package dependencies, or required Jo/Python/Ruby versions. Note breaking changes and migration steps, or state that there are none. -->
+<!-- Describe changes to the public API, behavior, package dependencies, or required Jo/Python versions. Note breaking changes and migration steps, or state that there are none. -->

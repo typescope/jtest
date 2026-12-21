@@ -1,42 +1,41 @@
 # Releases
 
-All three packages share a version and are published as assets of one release
+Both packages share a version and are published as assets of one release
 in `typescope/jtest`. Their registrations in `typescope/packages` use namespace
 `jtest`, their respective runtimes, and `[publish].github = "typescope/jtest"`.
 
-1. Set all three package versions in `jo.toml`.
-2. Use the CI compiler version and run both conformance apps and the report
-   parity check from README.md.
-3. Run `jo package core`, `jo package python`, and `jo package ruby`. Generate
-   and package the API documentation as described below.
+1. Set both package versions in `jo.toml`.
+2. Use the CI compiler version and run the conformance app and the report
+   check from README.md.
+3. Run `jo package core` and `jo package python`. Generate and package the API
+   documentation as described below.
 4. Inspect each artifact's `meta.toml`. The core must be pure with no package
-   dependencies; each runner must depend only on the matching core version.
+   dependencies; the runner must depend only on the matching core version.
 5. Verify every `.sha512` file from its `.build/<module>/release/` directory.
 6. Commit the reviewed sources, wait for green CI, tag that commit `vVERSION`,
    and publish each package's `.joy`, source ZIP, and checksums, plus the unified
    API documentation ZIP and its checksum.
 7. Once registrations are merged, trigger `sync-releases.yml` in
-   `typescope/packages` and verify all three versions at `pkg.jo-lang.org`.
+   `typescope/packages` and verify both versions at `pkg.jo-lang.org`.
 8. Publish the API docs website: add the version to `docs/api-versions.jsonl`
    in a PR, wait for its merge and the Pages deployment, then verify the live
    root redirect and version URLs as described below.
 
 Never replace published artifacts or move a published tag. Package registration
 is a reviewed PR; leave merges to a maintainer. Do not switch downstream users
-until all three versions are available from the public registry.
+until both versions are available from the public registry.
 
 ## API documentation assets
 
 Generate one API site from the same clean, merged release commit as the
 packages, using the CI compiler. Compile the core and shared runner sources
 together, with `README.md` as the home page. Python host helpers supply the
-private implementation names needed for type checking; the public runner API
-is shared with Ruby and appears only once.
+private implementation names needed for type checking.
 
 Set `VERSION` to the package version in `jo.toml`:
 
 ```sh
-VERSION=0.2.1
+VERSION=0.3.0
 API_DIR="/tmp/jtest-api-v$VERSION"
 jo compile --doc --use-runtime-api python --title jtest --project-version "$VERSION" \
   --readme README.md --out "$API_DIR" \
@@ -89,7 +88,7 @@ the site; the deployment runs after merge.
 
 The site root redirects to the latest listed version. Documentation URLs are:
 
-- `https://jtest.jo-lang.org/` → `https://jtest.jo-lang.org/0.2.1/`
+- `https://jtest.jo-lang.org/` → `https://jtest.jo-lang.org/0.3.0/`
 - `https://jtest.jo-lang.org/<version>/`
 
 The redirect preserves query strings and API symbol links. Previous version

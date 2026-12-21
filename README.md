@@ -1,6 +1,6 @@
 # jtest
 
-A testing framework for Jo, with a shared API and Python and Ruby runners.
+A testing framework for Jo, with a Python runner.
 
 [API documentation](https://jtest.jo-lang.org/).
 
@@ -8,18 +8,16 @@ A testing framework for Jo, with a shared API and Python and Ruby runners.
 | --- | --- | --- |
 | `jtest` | pure | Suite declarations, assertions, and assertion results |
 | `jtest-python` | python | `jtest.Runner` on Python |
-| `jtest-ruby` | ruby | `jtest.Runner` on Ruby |
 
-Both runners expose the same `jtest.Runner` API. Select one runner for the
-module's platform. The core and runner share the `jtest` namespace, outside
-Jo's implicitly imported `jo` namespace.
+The core and runner share the `jtest` namespace, outside Jo's implicitly
+imported `jo` namespace.
 
 ## Install
 
 In your project's `jo.toml`:
 
 ```toml
-jo = "0.14"
+jo = "0.15"
 
 [module.tests]
 kind = "app"
@@ -28,13 +26,13 @@ platform = "python"
 enable-ffi = true
 src = ["tests/"]
 packages = [
-  { name = "jtest-python", version = "0.2" },
+  { name = "jtest-python", version = "0.3" },
 ]
 ```
 
-For Ruby, change `platform` to `"ruby"` and the runner dependency to `jtest-ruby`.
-The test source stays the same. `depth = 2` allows the runner's dependency on
-the shared core package. All three packages are available in the public registry.
+`depth = 2` allows the runner's dependency on the shared core package. Both
+packages are available in the public registry. jtest 0.2.1 and its Ruby runner
+`jtest-ruby` remain available for Jo 0.14.
 
 ## Write tests
 
@@ -87,18 +85,16 @@ values use the default, and zero selects one worker.
 
 ## Development
 
-Use Jo 0.14.0, Python 3.12+, Ruby 3.3+, and JDK 17+.
+Use Jo 0.15.0, Python 3.12+, and JDK 17+.
 
 ```sh
 jo run test-python
-jo run test-ruby
 python3 scripts/check-output.py
 jo package core
 jo package python
-jo package ruby
 ```
 
-Both backends run the same conformance tests. The intentional failing test
+The conformance tests run on the Python runner. The intentional failing test
 scenarios verify reporting and exception recovery; the overall command succeeds
 only when all conformance checks pass. `src/runner/` is shared source compiled into
-each runner package; `src/python/` and `src/ruby/` supply the host operations.
+the runner package; `src/python/` supplies the host operations.

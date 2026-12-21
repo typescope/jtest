@@ -18,24 +18,19 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - uses: ruby/setup-ruby@v1
-        with:
-          ruby-version: '3.3'
-      - name: Install Jo 0.14.0
+      - name: Install Jo 0.15.0
         run: |
-          curl -fsSLO https://github.com/typescope/jo/releases/download/v0.14.0/jo-0.14.0.tar.gz
-          curl -fsSLO https://github.com/typescope/jo/releases/download/v0.14.0/jo-0.14.0.tar.gz.sha256
-          sha256sum --check jo-0.14.0.tar.gz.sha256
-          tar -xzf jo-0.14.0.tar.gz -C "$RUNNER_TEMP"
-          echo "$RUNNER_TEMP/jo-0.14.0/bin" >> "$GITHUB_PATH"
+          curl -fsSLO https://github.com/typescope/jo/releases/download/v0.15.0/jo-0.15.0.tar.gz
+          curl -fsSLO https://github.com/typescope/jo/releases/download/v0.15.0/jo-0.15.0.tar.gz.sha256
+          sha256sum --check jo-0.15.0.tar.gz.sha256
+          tar -xzf jo-0.15.0.tar.gz -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/jo-0.15.0/bin" >> "$GITHUB_PATH"
       - run: jo run test-python
-      - run: jo run test-ruby
       - run: python3 scripts/check-output.py
       - name: Build release artifacts
         run: |
           jo package core
           jo package python
-          jo package ruby
       - name: Build unified API documentation archive
         run: |
           version=$(python3 -c 'import tomllib; print(tomllib.load(open("jo.toml", "rb"))["module"]["core"]["package"]["version"])')

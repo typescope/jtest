@@ -2,6 +2,20 @@
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-21
+
+### Breaking changes
+
+- Requires Jo 0.15.0. The compiler uses SAST format 3.0, which is incompatible
+  with the format used by Jo 0.14. Rebuild projects that use `jtest` or
+  `jtest-python` with Jo 0.15.
+- `jtest-ruby` is discontinued, because Jo 0.15 removes the Ruby backend.
+  Projects that test on Ruby stay on jtest 0.2.1 with Jo 0.14.
+
+### Changed
+
+- The README example and CI compiler now target Jo 0.15.0.
+
 ## [0.2.1] - 2026-10-18
 
 ### Added
